@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recanto de Férias Itiban - Aluguel por Temporada em Peruíbe</title>
+    <meta name="description" content="Alugue a casa de temporada perfeita em Peruíbe, SP. Acomoda 18 pessoas, com piscina, conforto e ótima localização. Faça sua reserva!">
+    <meta name="keywords" content="aluguel temporada, peruíbe, casa com piscina, recanto itiban, férias, litoral sul sp">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS Integrado -->
+    <style>
+        :root {
+            --primary-color: #005f73;
+            --secondary-color: #0a9396;
+            --accent-color: #ee9b00;
+            --background-color: #f8f9fa;
+            --text-color: #343a40;
+            --white-color: #ffffff;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--background-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header --- */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://i.imgur.com/zqndHcS.jpeg') no-repeat center center/cover;
+            color: var(--white-color);
+            padding: 100px 0;
+            text-align: center;
+            border-bottom: 8px solid var(--accent-color);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            font-weight: 300;
+        }
+        
+        /* --- Seções --- */
+        .section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Galeria --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .gallery-item img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        /* --- Detalhes/Comodidades --- */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .detail-card {
+            background: var(--white-color);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-top: 5px solid var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .detail-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .detail-card .icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .detail-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Oferta Especial --- */
+        .offer-section {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            text-align: center;
+            border-radius: 12px;
+            padding: 3rem;
+            margin: 40px 0;
+        }
+        
+        .offer-section h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        .offer-section p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .offer-section .price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            display: block;
+        }
+
+        /* --- Localização --- */
+        .map-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        /* --- Contato (CTA) --- */
+        .cta-section {
+            text-align: center;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            background-color: #25D366;
+            color: var(--white-color);
+            padding: 15px 35px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            background-color: #128C7E;
+            transform: scale(1.05);
+        }
+
+        .cta-button svg {
+            width: 30px;
+            height: 30px;
+            margin-right: 15px;
+        }
+
+        /* --- Dica Gastronômica --- */
+        .recommendation-card {
+            background: var(--white-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            border-top: 5px solid var(--accent-color);
+        }
+
+        .recommendation-card .icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .recommendation-card h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .recommendation-card p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .recommendation-button {
+            display: inline-flex;
+            align-items: center;
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); 
+            color: var(--white-color);
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .recommendation-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .recommendation-button svg {
+            margin-right: 10px;
+            fill: white;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary-color);
+            color: var(--white-color);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 40px;
+        }
+        
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Modal da Galeria --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: var(--white-color);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-button:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- Responsividade --- */
+        @media(max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho / Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <h1>Recanto de Férias Itiban</h1>
+            <p>Sua casa de praia dos sonhos em Peruíbe, SP</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Seção: Galeria de Fotos -->
+        <section id="gallery" class="section">
+            <div class="container">
+                <h2 class="section-title">Nossos Ambientes</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="https://i.imgur.com/oXtSFQn.jpeg" alt="Piscina da casa" class="gallery-image"></div>
+                    <div class="gallery-item"><img src="https://i.imgur.com/iXljwm5_d.jpeg?maxwidth=520&shape=thumb&fidelity=high" alt="Área de churrasco" class="gallery-image"></div>
+                    <div class="gallery-item"><img src="https://i.imgur.com/yKKNJBz.jpeg" alt="Quarto aconchegante" class="gallery-image"></div>
+                    <div class="gallery-item"><img src="https://i.imgur.com/kJPcktk.jpeg" alt="Sala de estar" class="gallery-image"></div>
+                    <div class="gallery-item"><img src="https://i.imgur.com/t8whwBR.jpeg" alt="Cozinha completa" class="gallery-image"></div>
+                <div class="gallery-item"><img src="https://i.imgur.com/OHIlhiq.jpeg" alt="Quarto aconchegante" class="gallery-image"></div>
+                   <div class="gallery-item"><img src="https://i.imgur.com/SwBYdNO.jpeg" alt="Quarto aconchegante" class="gallery-image"></div> 
+                    <div class="gallery-item"><img src="https://i.imgur.com/DTckbJG.jpeg" alt="Quarto aconchegante" class="gallery-image"></div>
+                    <div class="gallery-item"><img src="https://i.imgur.com/ZCxdk8C.jpeg" alt= class="gallery-image"></div>
+                    <div class="gallery-item"><img src="https://i.imgur.com/DNHNPv7.jpeg" alt= class="gallery-image"></div>
+                    <div class="gallery-item"><img src="https://i.imgur.com/qexI0zk.jpeg" alt="Vista externa da casa" class="gallery-image"></div>
+                <div class="gallery-item"><img src="https://i.imgur.com/RmdPHq0.jpeg" alt= class="gallery-image"></div>
+                <div class="gallery-item"><img src="https://i.imgur.com/wiOWFRp.jpeg" alt="Quarto aconchegante" class="gallery-image"></div>
+            
+            <div class="gallery-item"><img src="https://i.imgur.com/qzZnCX4.jpeg" alt="Quarto aconchegante" class="gallery-image"></div>
+        </section>
+
+        <!-- Seção: Comodidades -->
+        <section id="details" class="section" style="background-color: var(--white-color);">
+            <div class="container">
+                <h2 class="section-title">Tudo para seu Conforto</h2>
+                <ul class="details-grid">
+                    <li class="detail-card">
+                        <div class="icon">👥</div>
+                        <h3>Acomoda 18 Pessoas</h3>
+                        <p>Espaço amplo e confortável para toda a família e amigos.</p>
+                    </li>
+                    <li class="detail-card">
+                        <div class="icon">🏊</div>
+                        <h3>Piscina Privativa</h3>
+                        <p>Relaxe e divirta-se em uma piscina exclusiva para você.</p>
+                    </li>
+                    <li class="detail-card">
+                        <div class="icon">🍖</div>
+                        <h3>Churrasqueira</h3>
+                        <p>Área gourmet ideal para momentos de lazer e confraternização.</p>
+                    </li>
+                    <li class="detail-card">
+                        <div class="icon">🔥</div>
+                        <h3>Aquecimento Opcional</h3>
+                        <p>Piscina aquecida por um acréscimo de R$150,00 por dia.</p>
+                    </li>
+                    <li class="detail-card">
+                        <div class="icon">📍</div>
+                        <h3>Ótima Localização</h3>
+                        <p>Avenida Padre Anchieta, 7280. Apenas 500m da praia e 6,2km do centro.</p>
+                    </li>
+                    <li class="detail-card">
+                        <div class="icon">❄️</div>
+                        <h3>Ar Condicionado</h3>
+                        <p>Quartos climatizados para seu máximo conforto.</p>
+                    </li>
+                    <li class="detail-card">
+                        <div class="icon">🚗</div>
+                        <h3>Garagem Coberta</h3>
+                        <p>Vagas para 2 carros com segurança e proteção, monitorada por câmera.</p>
+                    </li>
+                    <li class="detail-card">
+                        <div class="icon">📶</div>
+                        <h3>Internet Wi-Fi</h3>
+                        <p>Mantenha-se conectado com nossa rede de alta velocidade.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Seção: Oferta Especial -->
+        <section id="offer" class="section">
+            <div class="container">
+                <div class="offer-section">
+                    <h3>🎁 Pacote Especial de Dezembro! 🎁</h3>
+                    <p>Celebre o fim de ano em grande estilo! Garanta suas férias com uma oferta exclusiva.</p>
+                    <strong>Pacote de 5 diárias por apenas:</strong>
+                    <span class="price">R$ 13.000,00</span>
+                    <p style="margin-top: 1.5rem; font-weight: 300;">Para outras datas e feriados, consulte-nos para valores e disponibilidade.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção: Localização -->
+        <section id="location" class="section" style="background-color: var(--white-color);">
+            <div class="container">
+                <h2 class="section-title">Nossa Localização</h2>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3632.7441589139263!2d-47.04273068551461!3d-24.42491198426187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94d1a51111055555%3A0x1a89c8a815e98547!2sAv.%20Padre%20Anchieta%2C%207280%20-%20Balne%C3%A1rio%20Josedy%2C%20Peru%C3%ADbe%20-%20SP%2C%2011750-000!5e0!3m2!1spt-BR!2sbr!4v1664483785642!5m2!1spt-BR!2sbr" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção: Dica Gastronômica -->
+        <section id="recommendation" class="section">
+            <div class="container">
+                <h2 class="section-title">Dica Gastronômica</h2>
+                <div class="recommendation-card">
+                    <div class="icon">🍽️</div>
+                    <h3>Quiosque Itiban</h3>
+                    <p>Procurando um ótimo lugar para comer em Peruíbe? Recomendamos o Quiosque Itiban, que oferece pratos deliciosos e um ambiente incrível localizado na praça ambrosio baldin no centro da cidade. Perfeito para complementar sua estadia!</p>
+                    <a href="https://www.instagram.com/quiosqueitiban/" class="recommendation-button" target="_blank">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 448 512"><path fill="currentColor" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7-74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9 26.3 26.2 58 34.4 93.9 36.2 37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+                        <span>Ver no Instagram</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção: Contato (Call to Action) -->
+        <section id="contact" class="section cta-section">
+            <div class="container">
+                <h2 class="section-title">Gostou? Fale Conosco!</h2>
+                <p>Entre em contato com <strong>André</strong> para consultar datas disponíveis e fazer sua reserva. Será um prazer recebê-los!</p>
+                <a href="https://api.whatsapp.com/send?phone=5513997738225&text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20a%20casa%20Recanto%20de%20Férias%20Itiban%20em%20Peruíbe." class="cta-button" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.8 0-67.6-9.5-97.2-26.7l-7-4.1-72.5 19 19.3-70.6-4.5-7.4c-18.5-30.3-28.4-65.7-28.4-102.3 0-109.4 88.8-198.2 198.2-198.2 54.5 0 105.7 21.2 144.3 59.8 38.6 38.6 59.8 90.1 59.8 144.6 0 109.5-89.4 198.2-198.2 198.2zM223.9 148.2c-7.8 0-14.9 1.9-21.2 5.5-6.3 3.5-12.7 8.5-19.1 14.8-6.4 6.3-12.8 12.7-19.1 19.1s-11.2 12.7-15.6 19.1c-4.4 6.4-6.3 12.7-6.3 19.1s.8 11.2 2.3 15.6c1.5 4.4 3.9 8.8 7.1 13.1l1.5 1.5c4.4 6.3 9.5 12.7 15.6 19.1 6.3 6.4 12.7 12.8 19.1 19.1s12.7 11.2 19.1 15.6c6.4 4.4 12.7 6.3 19.1 6.3s11.2-.8 15.6-2.3c4.4-1.5 8.8-3.9 13.1-7.1l1.5-1.5c6.3-4.4 12.7-9.5 19.1-15.6 6.4-6.3 12.8-12.7 19.1-19.1s11.2-12.7 15.6-19.1c4.4-6.4 6.3-12.7 6.3-19.1s-.8-11.2-2.3-15.6c-1.5-4.4-3.9-8.8-7.1-13.1l-1.5-1.5c-4.4-6.3-9.5-12.7-15.6-19.1-6.3-6.4-12.7-12.8-19.1-19.1-6.3-6.4-12.7-11.2-19.1-15.6-6.4-3.5-12.7-5.5-19.1-5.5z"/></svg>
+                    <span>Reservar pelo WhatsApp</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <p><strong>Recanto de Férias Itiban</strong></p>
+            <p>Avenida Padre Anchieta, 7280 - Peruíbe, SP</p>
+            <p>&copy; <span id="currentYear"></span>. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal da Galeria (HTML) -->
+    <div id="galleryModal" class="modal">
+        <span class="close-button">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <!-- JavaScript Integrado -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Atualiza o ano no rodapé ---
+            const yearSpan = document.getElementById('currentYear');
+            if (yearSpan) {
+                yearSpan.textContent = new Date().getFullYear();
+            }
+
+            // --- Lógica do Modal da Galeria ---
+            const modal = document.getElementById('galleryModal');
+            const modalImg = document.getElementById('modalImage');
+            const images = document.querySelectorAll('.gallery-image');
+            const closeBtn = document.querySelector('.close-button');
+
+            images.forEach(img => {
+                img.addEventListener('click', () => {
+                    modal.style.display = "flex"; // Usar flex para centralizar
+                    modalImg.src = img.src;
+                });
+            });
+
+            // Função para fechar o modal
+            function closeModal() {
+                modal.style.display = "none";
+            }
+
+            // Fechar ao clicar no botão 'X'
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeModal);
+            }
+
+            // Fechar ao clicar fora da imagem
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Fechar com a tecla 'Escape'
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.style.display === "flex") {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
